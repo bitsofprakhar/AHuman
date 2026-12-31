@@ -1,6 +1,6 @@
 # AHuman — Personalised On-Device AI Reply Assistant for WhatsApp (Android)
 
-[![Android CI](https://github.com/YOUR_USERNAME/ahuman/actions/workflows/android-ci.yml/badge.svg)](https://github.com/YOUR_USERNAME/ahuman/actions/workflows/android-ci.yml)
+[![Android CI](https://github.com/bitsofprakhar/AHuman/actions/workflows/android-ci.yml/badge.svg)](https://github.com/bitsofprakhar/AHuman/actions/workflows/android-ci.yml)
 ![Kotlin](https://img.shields.io/badge/Kotlin-2.0.21-7F52FF?logo=kotlin&logoColor=white)
 ![Android](https://img.shields.io/badge/Android-8.0%2B%20(API%2028--35)-3DDC84?logo=android&logoColor=white)
 ![On-device](https://img.shields.io/badge/AI-100%25%20on--device-134E3A)
@@ -49,13 +49,22 @@ Plus: Onboarding, Setup, **AI model** (download / pause / resume / cancel / veri
 
 ## Download / install
 
-**Release asset:** [`AHuman-v1.0.0-rc1.apk`](../../releases/latest) (~48.5 MiB, arm64-v8a, signed with the project's debug key for RC testing — not a Play-publishable key).
+**Release asset:** [`AHuman-v1.0.0-rc1.apk`](https://github.com/bitsofprakhar/AHuman/releases/download/v1.0.0-rc1/AHuman-v1.0.0-rc1.apk) (~48.5 MiB, arm64-v8a, signed with the project's debug key for RC testing — not a Play-publishable key) · [Release page](https://github.com/bitsofprakhar/AHuman/releases/tag/v1.0.0-rc1) · [SHA-256](https://github.com/bitsofprakhar/AHuman/releases/download/v1.0.0-rc1/SHA256SUMS.txt)
 
 1. Copy the APK to your phone and open it (allow *Install unknown apps* for the file manager; choose *Install anyway* if Play Protect warns).
 2. Open **AHuman** → **Continue to setup** → grant **Notification access** (AHuman notification access) and **Show notifications**.
 3. **Settings → AI model → Download** next to *Qwen2.5 0.5B Instruct (Q4_K_M)* → wait for SHA-256 verification → **Readiness test**.
 4. Ask a test contact to send a WhatsApp message → **Contacts → Recently detected → Authorise** → enable **Learning mode**.
 5. Reply manually from AHuman's notification for a few messages, then watch **Contact → Learning progress**. At 80% readiness (default) switch the contact to **Assisted reply**.
+
+### Model download requirements
+
+- **The APK does not bundle a model.** The AI suggestion / shadow-draft features need a GGUF model downloaded inside the app; manual replies, learning from your replies and personal-knowledge answers work without it.
+- **Default model:** *Qwen2.5 0.5B Instruct (Q4_K_M)* — **491,400,032 bytes (468.64 MiB)** from the official Hugging Face repository (`Qwen/Qwen2.5-0.5B-Instruct-GGUF`), Apache-2.0, SHA-256 `74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db` (verified automatically; a mismatch deletes the file).
+- **Space:** keep ≈600 MB free on the phone (≈1.2 GB for the optional Qwen2.5 1.5B Q4_K_M at 1,117,320,736 bytes).
+- **Connection:** HTTPS to `huggingface.co` only; downloads can be paused and resumed. This is the only network request the app makes.
+- **Hardware:** arm64-v8a phone (e.g. Samsung Galaxy F56), Android 8.0+; ~750 MB RAM while the 0.5B model is loaded; it unloads after 5 minutes idle.
+- **Optional manual import:** Gemma 3 1B IT (accept Google's Gemma Terms of Use on Hugging Face, download a Q4 GGUF, then AI model → **Import GGUF**) — see [`MODEL_SETUP.md`](MODEL_SETUP.md).
 
 Step-by-step beginner guide: [`INSTALLATION.md`](INSTALLATION.md) · Model details: [`MODEL_SETUP.md`](MODEL_SETUP.md) · Model rationale: [`MODEL_SELECTION.md`](MODEL_SELECTION.md).
 
@@ -64,7 +73,7 @@ Step-by-step beginner guide: [`INSTALLATION.md`](INSTALLATION.md) · Model detai
 Requirements: JDK 17–21, Android SDK (platform 35, build-tools 35.0.0), NDK `27.3.13750724`, CMake `3.22.1`.
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/ahuman.git
+git clone https://github.com/bitsofprakhar/AHuman.git
 cd ahuman
 echo "sdk.dir=/path/to/Android/Sdk" > local.properties
 ./gradlew :app:testDebugUnitTest :app:lintDebug :app:assembleDebug
