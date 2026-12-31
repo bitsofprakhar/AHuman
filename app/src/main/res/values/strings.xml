@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AHuman</string>
+    <string name="listener_service_label">AHuman notification access</string>
+
+    <string name="notification_channel_messages_name">Assisted replies</string>
+    <string name="notification_channel_messages_description">Interactive notifications for authorised WhatsApp contacts</string>
+</resources>
